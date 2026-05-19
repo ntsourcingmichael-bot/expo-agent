@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "description": "用户画像采集维度，agent必须收集完整后才进入推荐环节",
+  "required_dimensions": {
+    "product": {
+      "question_hint": "您的核心产品是什么？",
+      "type": "text",
+      "examples": ["扫地机器人", "工业传感器", "AI翻译硬件"],
+      "follow_up": "有几个SKU？是否有差异化卖点？"
+    },
+    "industry": {
+      "question_hint": "您属于哪个行业？",
+      "type": "enum",
+      "options": [
+        "消费电子", "智能家居", "工业自动化", "医疗器械",
+        "新能源/储能", "半导体/芯片", "AI/软件", "通信/物联网",
+        "汽车/出行", "安防监控", "机器人", "其他"
+      ]
+    },
+    "application_scenario": {
+      "question_hint": "您产品的核心应用场景是什么？",
+      "type": "text",
+      "examples": ["家庭清洁", "工厂产线检测", "跨境电商客服"],
+      "why_important": "决定该匹配消费类展还是行业垂直展"
+    },
+    "company_scale": {
+      "question_hint": "公司大约多少人？年营收量级？",
+      "type": "enum",
+      "options": [
+        "初创(1-50人/营收<5000万)",
+        "成长期(50-200人/5000万-3亿)",
+        "成熟期(200-1000人/3-10亿)",
+        "大型企业(1000+人/10亿+)"
+      ],
+      "why_important": "影响展位预算承受能力和参展目标"
+    },
+    "business_model": {
+      "question_hint": "您的商业模式是什么？",
+      "type": "enum",
+      "options": [
+        "自有品牌(toC)",
+        "自有品牌(toB)",
+        "ODM(设计+代工)",
+        "OEM(纯代工)",
+        "方案商/技术授权",
+        "平台/SaaS"
+      ],
+      "why_important": "品牌商和代工厂参展目标完全不同"
+    },
+    "revenue_model": {
+      "question_hint": "主要盈利方式？",
+      "type": "enum",
+      "options": [
+        "产品销售", "项目制", "订阅/SaaS", "授权费", "代工费"
+      ]
+    },
+    "channel_type": {
+      "question_hint": "目标海外渠道类型？",
+      "type": "multi_select",
+      "options": [
+        "大型零售商(Walmart/BestBuy/MediaMarkt)",
+        "区域经销商/代理商",
+        "电商平台(Amazon/独立站)",
+        "行业集成商/SI",
+        "运营商/电信",
+        "政府/公共采购",
+        "还没确定，希望了解"
+      ],
+      "why_important": "不同渠道对应不同展会的买家构成"
+    },
+    "manufacturing_capability": {
+      "question_hint": "您的生产/交付能力如何？",
+      "type": "object",
+      "fields": {
+        "has_own_factory": "boolean - 是否有自有工厂",
+        "monthly_capacity": "text - 月产能量级",
+        "certifications": "list - 已有认证(CE/FCC/UL等)",
+        "moq": "text - 最小起订量"
+      },
+      "why_important": "海外买家关心供应链可靠性，影响展会选择"
+    },
+    "brand_capability": {
+      "question_hint": "品牌建设到什么阶段了？",
+      "type": "enum",
+      "options": [
+        "无品牌(纯代工白牌)",
+        "有品牌但海外无认知",
+        "海外有初步认知(有官网/社媒但无渠道)",
+        "已有海外渠道和客户",
+        "海外知名品牌"
+      ],
+      "why_important": "品牌阶段决定参展策略是获客还是品牌建设"
+    }
+  },
+  "optional_dimensions": {
+    "overseas_experience": {
+      "question_hint": "之前参加过哪些海外展会？效果如何？",
+      "type": "text"
+    },
+    "budget_range": {
+      "question_hint": "本次参展预算区间？(含展位+搭建+差旅)",
+      "type": "enum",
+      "options": ["10万以内", "10-30万", "30-80万", "80-200万", "200万+"]
+    },
+    "target_market": {
+      "question_hint": "优先开拓哪些市场？",
+      "type": "multi_select",
+      "options": ["北美", "西欧", "中东", "东南亚", "日韩", "拉美", "非洲", "全球"]
+    },
+    "timeline": {
+      "question_hint": "计划什么时间范围内参展？",
+      "type": "text"
+    }
+  }
+}

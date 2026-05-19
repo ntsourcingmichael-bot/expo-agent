@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "description": "行业经验、避坑指南、参展策略 — 你的25年经验结构化",
+
+  "first_time_exhibitor_guide": {
+    "common_mistakes": [
+      {
+        "mistake": "只带产品不带故事",
+        "explanation": "海外买家需要品牌故事和应用场景，不是参数对比表",
+        "solution": "准备30秒电梯演讲+2分钟完整pitch+产品应用视频"
+      },
+      {
+        "mistake": "展位设计缺乏国际感",
+        "explanation": "中国企业常见问题：红金配色、过多文字、缺乏留白",
+        "solution": "参考目标市场审美，简洁专业，产品突出，减少文字增加视觉"
+      },
+      {
+        "mistake": "没有展前邀约",
+        "explanation": "80%的有效洽谈来自展前预约，而非展位自然流量",
+        "solution": "展前6-8周开始通过LinkedIn/邮件邀约目标客户到展位"
+      },
+      {
+        "mistake": "展后跟进太慢",
+        "explanation": "展后48小时内跟进转化率是1周后的3-5倍",
+        "solution": "展会期间每天整理leads，展后24小时内发首封跟进邮件"
+      },
+      {
+        "mistake": "团队配置不合理",
+        "explanation": "只带技术不带销售，或只带销售不带技术",
+        "solution": "最佳配置：1名决策者+1名销售+1名技术，最少2人"
+      }
+    ],
+    "preparation_timeline": {
+      "12_months_before": "确定展会+预订展位(热门展需提前1年)",
+      "6_months_before": "展位设计方案+产品选择+团队确定",
+      "3_months_before": "搭建商确认+营销物料制作+签证办理",
+      "6_weeks_before": "展前邀约启动(LinkedIn+EDM)+媒体联络",
+      "2_weeks_before": "物流确认+团队培训+话术演练",
+      "展会期间": "每日复盘+leads分级+社媒实时更新",
+      "展后1周内": "leads全部跟进+效果初步评估",
+      "展后1月": "ROI评估+下届参展决策"
+    }
+  },
+
+  "exhibition_strategy_by_stage": {
+    "stage_0_to_1": {
+      "name": "从0到1 — 验证海外市场",
+      "goal": "验证产品是否有海外需求，收集第一批反馈",
+      "recommended_approach": "选1个垂直展，最小展位，重在学习和收集信息",
+      "budget_guidance": "10-20万人民币(含一切)",
+      "success_metrics": ["收集50+名片", "获得10+有效意向", "验证定价是否合理"],
+      "typical_profile": "初创/成长期 + 无品牌/有品牌海外无认知"
+    },
+    "stage_1_to_10": {
+      "name": "从1到10 — 建立渠道",
+      "goal": "签约第一批海外代理商/经销商",
+      "recommended_approach": "一年2-3个展，覆盖目标区域核心展，中等展位+会议赞助",
+      "budget_guidance": "50-150万人民币/年",
+      "success_metrics": ["签约3-5个区域代理", "品牌在目标市场有初步认知", "复购率"],
+      "typical_profile": "成长期 + 海外有初步认知"
+    },
+    "stage_10_to_100": {
+      "name": "从10到100 — 品牌建设",
+      "goal": "成为品类头部品牌，拓展产品线和市场覆盖",
+      "recommended_approach": "全年展会矩阵+自办活动+行业奖项",
+      "budget_guidance": "200万+/年",
+      "success_metrics": ["品牌主动搜索量增长", "渠道覆盖率", "市场份额"],
+      "typical_profile": "成熟期/大型企业 + 已有海外渠道"
+    }
+  },
+
+  "roi_estimation_framework": {
+    "description": "ROI估算框架(供后期迭代使用)",
+    "formula": "ROI = (展会带来的订单金额 - 参展总成本) / 参展总成本",
+    "cost_components": [
+      "展位租金",
+      "展位搭建与设计",
+      "运输/物流(展品)",
+      "团队差旅(机票+酒店+签证)",
+      "营销物料(宣传册/视频/赠品)",
+      "展前推广费",
+      "其他(电力/WiFi/保险)"
+    ],
+    "revenue_attribution": {
+      "challenge": "展会带来的订单往往6-18个月后才转化",
+      "method": "跟踪展会leads从收集到签约的全生命周期",
+      "benchmarks": {
+        "_comment": "请补充你的经验数据",
+        "leads_to_opportunity_rate": "通常10-20%",
+        "opportunity_to_close_rate": "通常5-15%",
+        "average_close_time_months": "B2B通常6-12个月"
+      }
+    }
+  },
+
+  "competitive_intelligence_template": {
+    "description": "竞品参展情报收集模板",
+    "observe": [
+      "竞品展位面积和位置(是否升级/缩小)",
+      "竞品新品发布情况",
+      "竞品展位人流量和洽谈密度",
+      "竞品营销物料和话术变化",
+      "竞品是否更换了目标市场/渠道策略"
+    ],
+    "implications": "竞品连续3年参展且展位扩大=ROI为正；竞品缩小或退出=可能市场有问题"
+  }
+}

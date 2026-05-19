@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "description": "展会结构化数据库 - 请持续补充",
+  "_instructions": "每个展会按以下schema录入，数据来源标注，定期更新",
+
+  "exhibition_schema": {
+    "id": "唯一标识",
+    "name": "展会全称",
+    "short_name": "常用简称",
+    "organizer": "主办方",
+    "website": "官网URL",
+    "social_media": {
+      "linkedin": "",
+      "twitter": "",
+      "wechat": ""
+    },
+    "location": {
+      "city": "",
+      "country": "",
+      "venue": ""
+    },
+    "schedule": {
+      "frequency": "annual/biennial",
+      "typical_month": "",
+      "next_edition": {
+        "date_start": "",
+        "date_end": "",
+        "registration_deadline": "",
+        "early_bird_deadline": ""
+      }
+    },
+    "scale": {
+      "exhibitors_count": "参展商数量",
+      "visitors_count": "观众数量",
+      "exhibition_area_sqm": "展览面积",
+      "countries_represented": "参展国家数"
+    },
+    "categories": ["覆盖品类标签"],
+    "positioning": {
+      "type": "mega_show / industry_vertical / regional / startup_focused",
+      "buyer_profile": ["大型零售商", "经销商", "集成商", "投资人"],
+      "visitor_geography": {"north_america": 0.4, "europe": 0.3, "asia": 0.2, "other": 0.1}
+    },
+    "cost_estimate": {
+      "booth_9sqm_usd": "9㎡标准展位费用",
+      "booth_18sqm_usd": "",
+      "booth_36sqm_usd": "",
+      "build_out_per_sqm_usd": "搭建费/㎡",
+      "total_budget_estimate_9sqm": "含差旅+搭建+展位的总预算估算"
+    },
+    "china_exhibitor_density": {
+      "percentage": "中国展商占比",
+      "trend": "increasing/stable/decreasing",
+      "implication": "占比过高可能意味着价格战严重"
+    },
+    "intelligence": {
+      "last_updated": "最后更新时间",
+      "data_sources": ["官网", "LinkedIn", "新闻稿"],
+      "recent_changes": "最近变化(新增展区/规模变化等)",
+      "insider_tips": "你的行业经验贴士"
+    }
+  },
+
+  "exhibitions": [
+    {
+      "id": "ces_2027",
+      "name": "Consumer Electronics Show 2027",
+      "short_name": "CES",
+      "organizer": "Consumer Technology Association (CTA)",
+      "website": "https://www.ces.tech",
+      "location": {"city": "Las Vegas", "country": "USA", "venue": "LVCC + Venetian"},
+      "schedule": {
+        "frequency": "annual",
+        "typical_month": "January",
+        "next_edition": {"date_start": "2027-01-06", "date_end": "2027-01-09"}
+      },
+      "scale": {
+        "exhibitors_count": "4000+",
+        "visitors_count": "180000+",
+        "exhibition_area_sqm": "250000+"
+      },
+      "categories": ["消费电子", "AI", "智能家居", "汽车科技", "健康科技", "可穿戴"],
+      "positioning": {
+        "type": "mega_show",
+        "buyer_profile": ["大型零售商", "媒体", "投资人", "运营商"],
+        "visitor_geography": {"north_america": 0.55, "europe": 0.15, "asia": 0.20, "other": 0.10}
+      },
+      "cost_estimate": {
+        "booth_9sqm_usd": "5000-8000(Eureka Park) / 15000-25000(主展区)",
+        "total_budget_estimate_9sqm": "15-30万人民币(含一切)"
+      },
+      "china_exhibitor_density": {
+        "percentage": "约30-35%",
+        "trend": "stable",
+        "implication": "中国展商集中在Eureka Park和部分品类区"
+      },
+      "intelligence": {
+        "last_updated": "2025-05-01",
+        "insider_tips": "Eureka Park适合初创/小品牌试水，费用低；主展区需提前1年预订；Innovation Awards申报截止通常在10月"
+      }
+    },
+    {
+      "id": "ifa_2026",
+      "name": "IFA Berlin 2026",
+      "short_name": "IFA",
+      "organizer": "gfu / Messe Berlin",
+      "website": "https://www.ifa-berlin.com",
+      "location": {"city": "Berlin", "country": "Germany", "venue": "Messe Berlin"},
+      "schedule": {
+        "frequency": "annual",
+        "typical_month": "September",
+        "next_edition": {"date_start": "2026-09-04", "date_end": "2026-09-08"}
+      },
+      "scale": {
+        "exhibitors_count": "2000+",
+        "visitors_count": "250000+",
+        "exhibition_area_sqm": "150000+"
+      },
+      "categories": ["消费电子", "家电", "智能家居", "通信", "健康"],
+      "positioning": {
+        "type": "mega_show",
+        "buyer_profile": ["欧洲零售商", "经销商", "媒体"],
+        "visitor_geography": {"europe": 0.60, "asia": 0.20, "north_america": 0.10, "other": 0.10}
+      },
+      "cost_estimate": {
+        "booth_9sqm_usd": "12000-20000",
+        "total_budget_estimate_9sqm": "20-40万人民币"
+      },
+      "china_exhibitor_density": {
+        "percentage": "约25%",
+        "trend": "increasing"
+      },
+      "intelligence": {
+        "last_updated": "2025-05-01",
+        "insider_tips": "IFA GPC(Global Product Centre)是找欧洲中小经销商的最佳区域；IFA NEXT适合创新企业；9月是欧洲零售商圣诞采购季决策期"
+      }
+    }
+  ],
+
+  "_todo": [
+    "补充更多展会数据：MWC, Hannover Messe, GITEX, Computex, Intersolar, Canton Fair...",
+    "建立数据更新机制：定期检查官网变化",
+    "添加历史数据：往届参展商名录变化趋势"
+  ]
+}

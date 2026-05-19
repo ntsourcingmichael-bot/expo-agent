@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "description": "企业画像→展会匹配的决策规则，基于25年行业经验",
+
+  "primary_rules": [
+    {
+      "rule_id": "R001",
+      "name": "商业模式决定展会类型",
+      "logic": "商业模式是最核心的匹配维度",
+      "conditions": [
+        {
+          "if": "business_model == '自有品牌(toC)'",
+          "then": "优先消费类大展(CES/IFA/MWC)，强调品牌曝光+零售渠道买家",
+          "weight": 0.9
+        },
+        {
+          "if": "business_model == '自有品牌(toB)'",
+          "then": "优先行业垂直展(Hannover Messe/Embedded World/HIMSS)",
+          "weight": 0.9
+        },
+        {
+          "if": "business_model == 'ODM' || business_model == 'OEM'",
+          "then": "优先采购型展会(Global Sources/Canton Fair/HK Electronics Fair)，强调产能和认证",
+          "weight": 0.9
+        },
+        {
+          "if": "business_model == '方案商/技术授权'",
+          "then": "优先技术类展+行业会议(CES Eureka Park/Computex/Web Summit)",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "rule_id": "R002",
+      "name": "品牌阶段决定参展策略",
+      "logic": "品牌认知度决定展位投入和目标设定",
+      "conditions": [
+        {
+          "if": "brand_capability == '无品牌' || brand_capability == '有品牌但海外无认知'",
+          "then": "建议从小展位(9-18㎡)起步，目标是验证产品海外市场反应+收集潜在客户名片",
+          "strategy": "试水型参展"
+        },
+        {
+          "if": "brand_capability == '海外有初步认知'",
+          "then": "可投入中等展位(18-36㎡)，目标是建立渠道合作+提升品牌可信度",
+          "strategy": "扩张型参展"
+        },
+        {
+          "if": "brand_capability == '已有海外渠道和客户'",
+          "then": "大展位(36㎡+)+现场发布会/活动，目标是巩固品牌地位+拓展新品类",
+          "strategy": "品牌型参展"
+        }
+      ]
+    },
+    {
+      "rule_id": "R003",
+      "name": "企业规模决定参展承受力",
+      "conditions": [
+        {
+          "if": "company_scale == '初创'",
+          "then": "一年最多1-2个展，选ROI最高的垂直展，避免大展烧钱",
+          "warning": "CES/IFA获客成本高，初创企业慎选"
+        },
+        {
+          "if": "company_scale == '成长期'",
+          "then": "可一年3-4个展，1个大展+2-3个垂直展组合",
+          "strategy": "大展做品牌，垂直展拿订单"
+        },
+        {
+          "if": "company_scale == '成熟期' || company_scale == '大型企业'",
+          "then": "可全年展会矩阵布局，各区域核心展都覆盖"
+        }
+      ]
+    },
+    {
+      "rule_id": "R004",
+      "name": "渠道类型决定展会买家匹配",
+      "conditions": [
+        {
+          "if": "channel_type contains '大型零售商'",
+          "then": "CES/IFA/CeBIT是大零售买家集中地，但需提前预约Meeting",
+          "tip": "大零售商不会在展位前停留，需要提前通过展会官方buyer program预约"
+        },
+        {
+          "if": "channel_type contains '区域经销商'",
+          "then": "区域性展会(GITEX/Computex/IFA GPC)经销商密度更高",
+          "tip": "经销商更看重现场产品演示和价格竞争力"
+        },
+        {
+          "if": "channel_type contains '行业集成商'",
+          "then": "行业垂直展(ISE/InfoComm/Hannover Messe)是SI聚集地"
+        }
+      ]
+    },
+    {
+      "rule_id": "R005",
+      "name": "认证决定市场准入",
+      "logic": "没有认证=没有参展资格（对某些展/市场）",
+      "conditions": [
+        {
+          "if": "target_market contains '北美' && certifications not contains 'FCC'",
+          "then": "警告：北美市场电子产品必须有FCC认证，建议先完成认证再参展",
+          "severity": "blocker"
+        },
+        {
+          "if": "target_market contains '西欧' && certifications not contains 'CE'",
+          "then": "警告：欧洲市场必须有CE认证，否则无法在展会上谈实质合作",
+          "severity": "blocker"
+        },
+        {
+          "if": "industry == '医疗器械' && certifications not contains 'FDA/MDR'",
+          "then": "医疗器械没有FDA(北美)或MDR(欧洲)认证，参展意义有限",
+          "severity": "blocker"
+        }
+      ]
+    }
+  ],
+
+  "scoring_model": {
+    "description": "匹配度评分模型，满分100",
+    "dimensions": [
+      {"name": "行业相关度", "weight": 0.25, "source": "exhibition.categories vs user.industry"},
+      {"name": "买家匹配度", "weight": 0.25, "source": "exhibition.buyer_profile vs user.channel_type"},
+      {"name": "品牌阶段适配", "weight": 0.20, "source": "exhibition.positioning vs user.brand_capability"},
+      {"name": "预算可行性", "weight": 0.15, "source": "exhibition.total_cost vs user.budget_range"},
+      {"name": "市场覆盖", "weight": 0.15, "source": "exhibition.visitor_geography vs user.target_market"}
+    ],
+    "output": "对每个推荐展会给出总分+各维度得分+推荐理由+风险提示"
+  },
+
+  "anti_patterns": {
+    "description": "常见错误决策，agent需要主动识别并警告",
+    "patterns": [
+      {
+        "name": "大展迷信",
+        "signal": "初创企业+无品牌+想去CES/MWC",
+        "warning": "大展获客成本高(单个leads成本可达500-2000美元)，建议先从垂直展验证产品"
+      },
+      {
+        "name": "盲目跟风",
+        "signal": "参展原因='竞品去了所以我也要去'",
+        "warning": "需评估竞品参展效果，可能竞品也在亏钱。关注自身ROI而非跟随"
+      },
+      {
+        "name": "认证缺失冒进",
+        "signal": "目标市场认证未完成就参展",
+        "warning": "没有认证=无法签约，参展只能收集意向但无法转化"
+      },
+      {
+        "name": "展位过大",
+        "signal": "首次参展+展位>36㎡",
+        "warning": "首次参展建议9-18㎡，先验证再加大投入。大展位需要配套团队和活动"
+      },
+      {
+        "name": "单打独斗",
+        "signal": "仅1人参展",
+        "warning": "海外展至少2-3人团队，1人无法同时守展位+主动出击+洽谈"
+      }
+    ]
+  },
+
+  "industry_specific_rules": {
+    "_comment": "以下为示例，请补充你的行业经验",
+    "消费电子": {
+      "top_exhibitions": ["CES", "IFA", "MWC"],
+      "seasonal_strategy": "CES(1月)发布新品→MWC(2月)运营商渠道→IFA(9月)欧洲零售商采购季",
+      "tips": [
+        "CES的Eureka Park适合初创，费用低但曝光好",
+        "IFA的GPC(Global Product Centre)适合找欧洲经销商",
+        "MWC更适合有运营商合作需求的企业"
+      ]
+    },
+    "工业自动化": {
+      "top_exhibitions": ["Hannover Messe", "SPS", "Automatica"],
+      "tips": [
+        "Hannover Messe规模最大但太泛，SPS更精准",
+        "工业客户决策周期长，需要连续参展2-3年建立信任"
+      ]
+    },
+    "新能源/储能": {
+      "top_exhibitions": ["Intersolar", "RE+", "SNEC"],
+      "tips": [
+        "这个行业展会ROI相对高，买家目的性强",
+        "户储产品去Intersolar Europe，大储去RE+"
+      ]
+    }
+  }
+}
